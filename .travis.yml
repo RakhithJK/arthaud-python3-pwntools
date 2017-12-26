@@ -16,9 +16,6 @@ cache:
         - /home/travis/virtualenv/python3.5.0/lib/python3.5/site-packages/
         - /home/travis/virtualenv/python3.5.0/bin/
 python:
-# Sphinx requires at least Python 3.4 to run.
-#  - "3.2"
-#  - "3.3"
   - "3.4"
   - "3.5"
   - "3.6"
@@ -28,4 +25,10 @@ before_install:
 install:
   - python setup.py install
   - pip install -r docs/requirements.txt
+  - pip install --upgrade flake8
+before_script:
+  # stop the build if there are Python syntax errors or undefined names
+  - flake8 . --count --select=E901,E999,F821,F822,F823 --show-source --statistics
+  # exit-zero treats all errors as warnings.  The GitHub editor is 127 chars wide
+  - flake8 . --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
 script: PWNLIB_NOTERM=1 make -C docs doctest
